@@ -1,7 +1,8 @@
 # Документация бота «Заявка в ринг»
 
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** — архитектура, компоненты, потоки данных, зависимости от окружения
-- **[CONFIGURATION.md](CONFIGURATION.md)** — переменные окружения и файлы конфигурации
-- **[DEPLOYMENT.md](DEPLOYMENT.md)** — деплой в production (требования, systemd, логи, обновление)
+- **[SETUP_SERVER.md](SETUP_SERVER.md)** — установка на сервер с нуля (безопасность, код, venv, .env, systemd)
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — архитектура, компоненты, потоки данных
+- **[CONFIGURATION.md](CONFIGURATION.md)** — переменные окружения и файлы
+- **[DEPLOYMENT.md](DEPLOYMENT.md)** — деплой в production (запуск, логи, обновление)
 
-Краткий старт и обзор проекта — в [README.md](../README.md) в корне репозитория.
+Краткий старт и обзор — [README.md](../README.md) в корне репозитория.

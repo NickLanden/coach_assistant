@@ -3,7 +3,7 @@
 ## 1. Перейти в папку бота
 
 ```bash
-cd /Users/nlopatkin/.cursor/birbir/telegram_boxing_bot
+cd путь/к/telegram_boxing_bot
 ```
 
 ## 2. Создать виртуальное окружение (если ещё нет)

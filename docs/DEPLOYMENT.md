@@ -1,5 +1,7 @@
 # Деплой в production
 
+**Первая установка на пустой сервер:** пошаговая инструкция — [SETUP_SERVER.md](SETUP_SERVER.md) (доставка кода, venv, .env, systemd).
+
 ## Требования
 
 - Python 3.10+
@@ -8,19 +10,7 @@
 
 ## Подготовка
 
-1. Клонировать репозиторий и перейти в каталог бота.
-2. Создать виртуальное окружение и установить зависимости:
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate   # Linux/macOS
-   pip install -r requirements.txt
-   ```
-3. Настроить переменные окружения (см. [CONFIGURATION.md](CONFIGURATION.md)):
-   - Обязательно: `TELEGRAM_BOT_TOKEN`.
-   - Для суммаризации: `OPENAI_API_KEY`, при необходимости `OPENAI_MODEL`.
-   - По желанию: `LOG_LEVEL`.
-4. Положить шаблон заявки в `data/templates/zayavka_template.docx` (см. `data/templates/README.md`).
-5. Убедиться, что рабочие директории создаются при старте (вызов `ensure_data_dirs()` в `main.py`); при первом запуске они создадутся автоматически.
+Для первой установки на сервер — [SETUP_SERVER.md](SETUP_SERVER.md). Там же: доставка кода, venv, `.env`, шаблон заявки, пользователь и systemd. Переменные окружения — [CONFIGURATION.md](CONFIGURATION.md). Рабочие директории в `data/` создаются при старте автоматически (`ensure_data_dirs()` в `main.py`).
 
 ## Запуск
 
@@ -32,27 +22,7 @@
 
 ## Пример systemd
 
-Файл `/etc/systemd/system/zayavka-v-ring.service` (пути и пользователь — под себя):
-
-```ini
-[Unit]
-Description=Telegram bot «Заявка в ринг»
-After=network.target
-
-[Service]
-Type=simple
-User=bot
-WorkingDirectory=/opt/telegram_boxing_bot
-EnvironmentFile=/opt/telegram_boxing_bot/.env
-ExecStart=/opt/telegram_boxing_bot/venv/bin/python -m bot.main
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-```
-
-После правок:
+Полный unit-файл и пошаговая настройка — [SETUP_SERVER.md](SETUP_SERVER.md), раздел 7. После создания файла:
 
 ```bash
 sudo systemctl daemon-reload

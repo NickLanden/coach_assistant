@@ -63,6 +63,7 @@ Telegram-бот для работы с положениями о соревно�
 ## Документация
 
 - [RUN_BOT.md](RUN_BOT.md) — пошаговый запуск и настройка (в т.ч. Tesseract)
+- [docs/SETUP_SERVER.md](docs/SETUP_SERVER.md) — **установка на сервер с нуля** (код, venv, .env, systemd)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — архитектура и компоненты
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md) — переменные окружения и файлы
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — деплой в production (systemd и др.)
